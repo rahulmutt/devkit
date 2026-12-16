@@ -1,8 +1,8 @@
 # Root toolchain for devkit. Pin exact versions with `mise use --pin`.
 [tools]
 actionlint = "1.7.12"
-bun = "1.4.2"
-node = "26.12.0"
+bun = "1.4.5"
+node = "26.15.0"
 
 [env]
 _.path = ["{{config_root}}/scripts/node_modules/.bin"]

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/rahulmutt/devkit/compare/v0.3.0...v0.3.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **skills:** correct why the commit override is unsafe with merge commits ([2371595](https://github.com/rahulmutt/devkit/commit/2371595d35bcc169da33941857010bb50cf1b4ee))
+
 ## [0.3.0](https://github.com/rahulmutt/devkit/compare/v0.2.0...v0.3.0) (2026-12-16)
 
 

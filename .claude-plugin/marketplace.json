@@ -10,7 +10,7 @@
     {
       "name": "devkit",
       "description": "Engineering-discipline skills for AI coding agents: pinned dev environments, test strategy, clean code, security, and navigable repos",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./",
       "author": {
         "name": "Rahul Muttineni",

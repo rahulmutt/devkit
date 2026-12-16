@@ -79,8 +79,8 @@ it.
 
 One unit per file; keep files small enough to hold in a context window, and
 isolated enough that one file's internals aren't entangled with another's.
-Counter-pull: don't fragment so far that following one behavior means opening
-ten files — locality matters as much as size.
+The fragmentation counter-pull above applies to files too: locality matters as
+much as size.
 
 ### Every line is a liability
 

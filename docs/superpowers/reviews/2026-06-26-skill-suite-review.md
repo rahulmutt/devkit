@@ -41,6 +41,8 @@ fmt-check, 54 tests green). Decisions taken:
 - **Left untouched (noted, not edited):** the two near-identical over-
   fragmentation counter-pulls in `writing-clean-code`'s "small units" / "small
   files" principles — low-priority within-skill nit, not part of items 1–8.
+  _Update 2026-12-16: resolved — "small files" now points at the "small units"
+  counter-pull instead of restating it._
 
 ## Verdict on structure: keep the 6 skills
 

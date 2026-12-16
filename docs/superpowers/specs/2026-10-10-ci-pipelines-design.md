@@ -1,6 +1,6 @@
 # New skill: `ci-pipelines`
 
-**Date:** 2026-10-10 **Status:** Approved (design)
+**Date:** 2026-10-10 **Status:** Implemented
 
 ## Problem
 

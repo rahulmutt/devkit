@@ -1,6 +1,6 @@
 # Move repo tooling from Deno to Bun
 
-**Date:** 2026-10-18 **Status:** Draft (awaiting owner review)
+**Date:** 2026-10-18 **Status:** Implemented
 
 ## Why
 

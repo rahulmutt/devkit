@@ -28,11 +28,11 @@ Fix a wrong release by changing what the tool reads:
   commit override (`BEGIN_COMMIT_OVERRIDE` / `END_COMMIT_OVERRIDE` around the
   corrected message). The squash commit maps to that one PR, so the override
   applies.
-- **Mistyped commit, plain merge commits:** the override is ignored, because
-  release-please can't tell which of the PR's commits it replaces. Add a new
-  commit on the default branch whose subject carries the correct type, e.g.
-  `git commit --allow-empty -m "feat: add --json output flag"`. Don't rely on
-  the override here.
+- **Mistyped commit, plain merge commits:** don't use the override. It replaces
+  the message of every commit in the PR, the merge commit included, so the PR's
+  other entries vanish and the corrected one repeats. Add a new commit on the
+  default branch whose subject carries the correct type, e.g.
+  `git commit --allow-empty -m "feat: add --json output flag"`.
 
 Check which merge strategy the repo uses before choosing between the last two.
 

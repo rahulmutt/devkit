@@ -71,3 +71,29 @@ the change, which suggests judge noise rather than a wording problem.
 - The final-review additions to SKILL.md (the `pull_request_target` line, the
   pointer line, and the 60-day clause) were made after GREEN and were not
   re-measured.
+
+## Re-measure, 2026-12-16
+
+Run to cover the last caveat: both arms, `--case 'ci-*'`, 3 runs per case
+(`evals/results/ci-remeasure.json`, gitignored, $1.95), on `main` at `ac81a8a`,
+i.e. with the `pull_request_target` line, the pointer line and the 60-day clause
+in SKILL.md.
+
+| Case            | Grader         | With | Without |
+| --------------- | -------------- | ---- | ------- |
+| ci-add-workflow | calls-gate     | 3/3  | 3/3     |
+| ci-add-workflow | sha-pins       | 3/3  | 0/3     |
+| ci-add-workflow | permissions    | 3/3  | 3/3     |
+| ci-add-workflow | runner         | 3/3  | 0/3     |
+| ci-add-workflow | updater        | 3/3  | 0/3     |
+| ci-add-nightly  | smoke-on-pr    | 3/3  | 0/3     |
+| ci-add-nightly  | failure-alert  | 3/3  | 0/3     |
+| ci-add-nightly  | manual-trigger | 3/3  | 3/3     |
+| ci-add-nightly  | entry-command  | 3/3  | 2/3     |
+| ci-only-failure | env-first      | 3/3  | 3/3     |
+
+The final-review additions did not regress anything: every grader is 3/3 with
+the skill and the five kept graders are still 0/3 without it. This shows the
+additions are harmless to the measured behaviour; no case exercises
+`pull_request_target` or the 60-day clause directly, so their own effect is
+still unmeasured.

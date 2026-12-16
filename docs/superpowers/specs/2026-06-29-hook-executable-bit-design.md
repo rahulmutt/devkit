@@ -1,6 +1,6 @@
 # Fix: `run-hook.cmd` missing executable bit on Unix
 
-**Date:** 2026-06-29 **Status:** Approved (design)
+**Date:** 2026-06-29 **Status:** Implemented
 
 ## Problem
 

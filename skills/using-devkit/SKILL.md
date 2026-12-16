@@ -41,7 +41,7 @@ harness's tool names. Use your harness's native skill mechanism to load a skill,
 and translate actions to your harness's tools using the matching reference in
 `references/`:
 
-- Claude Code → `references/claude-code-tools.md`
+- Claude Code → `references/claude-tools.md`
 - Codex → `references/codex-tools.md`
 - Cursor → `references/cursor-tools.md`
 - Gemini → `references/gemini-tools.md`

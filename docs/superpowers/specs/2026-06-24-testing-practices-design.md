@@ -1,6 +1,6 @@
 # testing-practices skill — design
 
-**Date:** 2026-06-24 **Status:** Approved (brainstorming) **Marketplace:**
+**Date:** 2026-06-24 **Status:** Implemented **Marketplace:**
 devkit
 
 ## Purpose

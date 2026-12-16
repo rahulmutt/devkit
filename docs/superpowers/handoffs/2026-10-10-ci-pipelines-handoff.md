@@ -1,7 +1,7 @@
 # Handoff: implement the ci-pipelines skill
 
-**Date:** 2026-10-10 **Next step:** execute the plan with
-superpowers:subagent-driven-development.
+**Date:** 2026-10-10 **Status:** Done — implemented and merged in PR #3. Kept
+for history; the steps below are no longer pending.
 
 ## Start here
 

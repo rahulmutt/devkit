@@ -22,25 +22,23 @@ const PRIMER = (body: string, refs: string[]): SkillRecord => ({
   referenceFiles: refs,
 });
 
-test("stemFor maps claude specially", () => {
-  expect(stemFor("claude")).toEqual("claude-code-tools");
+test("stemFor maps every harness to <harness>-tools", () => {
+  expect(stemFor("claude")).toEqual("claude-tools");
   expect(stemFor("codex")).toEqual("codex-tools");
 });
 
 test("fully wired registry is clean", () => {
   const records = [skill("using-devkit"), skill("alpha")];
   const body =
-    "**alpha** does things. references/claude-code-tools.md references/codex-tools.md";
-  const primer = PRIMER(body, ["claude-code-tools.md", "codex-tools.md"]);
+    "**alpha** does things. references/claude-tools.md references/codex-tools.md";
+  const primer = PRIMER(body, ["claude-tools.md", "codex-tools.md"]);
   const f = checkRegistry(records, primer, ["claude", "codex"], "using-devkit");
   expect(f).toEqual([]);
 });
 
 test("skill absent from primer is an error", () => {
   const records = [skill("using-devkit"), skill("alpha")];
-  const primer = PRIMER("references/claude-code-tools.md", [
-    "claude-code-tools.md",
-  ]);
+  const primer = PRIMER("references/claude-tools.md", ["claude-tools.md"]);
   const f = checkRegistry(records, primer, ["claude"], "using-devkit");
   expect(
     f.some((x) => x.level === "error" && x.message.includes("alpha")),
@@ -58,8 +56,8 @@ test("harness missing its tool-ref file is an error", () => {
 
 test("stale tool-ref for an unconfigured harness is a warn", () => {
   const records = [skill("using-devkit")];
-  const body = "references/claude-code-tools.md references/codex-tools.md";
-  const primer = PRIMER(body, ["claude-code-tools.md", "codex-tools.md"]);
+  const body = "references/claude-tools.md references/codex-tools.md";
+  const primer = PRIMER(body, ["claude-tools.md", "codex-tools.md"]);
   const f = checkRegistry(records, primer, ["claude"], "using-devkit");
   expect(
     f.some((x) => x.level === "warn" && x.message.includes("codex-tools.md")),

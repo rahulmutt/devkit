@@ -1,6 +1,6 @@
 # New skill: `commits-and-releases`
 
-**Date:** 2026-10-10 **Status:** Draft (awaiting owner review)
+**Date:** 2026-10-10 **Status:** Implemented
 
 ## Problem
 

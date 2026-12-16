@@ -1,6 +1,6 @@
 # developer-environment skill — build orchestration / Bazel — design
 
-**Date:** 2026-06-25 **Status:** Approved (brainstorming) **Marketplace:**
+**Date:** 2026-06-25 **Status:** Implemented **Marketplace:**
 devkit
 
 ## Purpose

@@ -1,6 +1,6 @@
 # navigable-codebases skill — design
 
-**Date:** 2026-06-25 **Status:** Approved (brainstorming) **Marketplace:**
+**Date:** 2026-06-25 **Status:** Implemented **Marketplace:**
 devkit
 
 ## Purpose

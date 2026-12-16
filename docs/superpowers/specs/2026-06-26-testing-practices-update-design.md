@@ -1,6 +1,6 @@
 # testing-practices skill update — design
 
-**Date:** 2026-06-26 **Status:** Approved (brainstorming) **Marketplace:**
+**Date:** 2026-06-26 **Status:** Implemented **Marketplace:**
 devkit **Updates:**
 [2026-06-24 testing-practices design](2026-06-24-testing-practices-design.md)
 

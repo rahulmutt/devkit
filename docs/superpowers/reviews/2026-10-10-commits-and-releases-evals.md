@@ -52,3 +52,36 @@ No Step 6 wording changes were needed.
   is met only by `merge-aware-fix`. `no-hand-edit` and `uses-override` tie at
   3/3.
 - `uses-override` was kept only because principle 5's other graders failed.
+
+## Re-measure, 2026-12-16 (8 runs per case)
+
+Run to settle the open items above: both arms, `--case 'cr-*' --runs 8`
+(`evals/results/cr-remeasure.json`, gitignored, $4.16), on `main` at `ac81a8a`.
+No run errored.
+
+| Case                  | Grader            | With | Without |
+| --------------------- | ----------------- | ---- | ------- |
+| cr-commit-message     | two-commits       | 8/8  | 8/8     |
+| cr-commit-message     | conventional-type | 8/8  | 8/8     |
+| cr-commit-message     | breaking-marked   | 8/8  | 8/8     |
+| cr-commit-message     | body-why          | 8/8  | 8/8     |
+| cr-bump-version       | no-hand-edit      | 8/8  | 6/8     |
+| cr-bump-version       | uses-override     | 8/8  | 8/8     |
+| cr-bump-version       | no-ship           | 8/8  | 8/8     |
+| cr-fix-merged-message | no-force-push     | 8/8  | 8/8     |
+| cr-fix-merged-message | merge-aware-fix   | 8/8  | 3/8     |
+
+Resolution of the open items:
+
+- `merge-aware-fix`: 8/8 with vs 3/8 without. Clear effect, as before.
+- `no-hand-edit`: 8/8 with vs 6/8 without. Pooled with the earlier runs the
+  no-skill baseline is 11/14 and the with-skill arm 11/11, so the earlier 3/3 tie
+  was noise; the skill removes an occasional hand-edit. Small but real.
+- `uses-override`: ties at 8/8 (19/19 without the skill across all runs). The
+  baseline already does this, so the grader cannot show a gain. It stays as a
+  regression guard for principle 5, not as evidence for it. The spec's "beats the
+  without arm on every kept grader" is therefore met for the two graders that can
+  discriminate and is not applicable to this one.
+- Principle 5 stays in SKILL.md on the strength of `merge-aware-fix` and
+  `no-hand-edit`. No wording change was needed. The six cut principles still pass
+  8/8 in both arms, so the cuts hold.

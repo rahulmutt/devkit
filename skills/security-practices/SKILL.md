@@ -5,71 +5,35 @@ description: Use when code touches a trust boundary — HTTP endpoints, webhooks
 
 # Security Practices
 
-Treat every boundary as a trust decision. In a distributed system, every place
-data crosses a boundary — a network call, a queue, user input, another service,
-a dependency — is untrusted until proven otherwise. When you design or change a
-component, name the boundary, ask _what crosses it and who controls that_, and
-apply the control it demands. **Defense in depth** and **least privilege** are
-the two governing defaults: no single control is load-bearing, and every
-identity gets the narrowest access that still works.
+Measured against a no-skill baseline, an agent already verifies webhook
+signatures, bounds and sniffs uploads, wires secret, dependency and container
+scanners into pre-commit, CI and a schedule, and writes a threat model for a new
+service. This skill is for what it still gets wrong.
 
-## Commit a threat model
+## What you would get wrong without this
 
-The boundary lens above is reasoning you do in the moment; a **threat model** is
-that reasoning written down and committed to the repo. Without it, every agent
-and contributor re-derives what you are defending and against whom — usually
-incompletely. Commit the artifact so the assumptions are durable and
-discoverable: the assets you protect, the adversaries you assume, the boundaries
-that matter, and what is explicitly out of scope.
-
-Write one when a component handles untrusted input, secrets, or
-cross-trust-boundary traffic, and revisit it when those boundaries change. Keep
-it in the repo (location is yours) and point to it from `CLAUDE.md` /
-`AGENTS.md` so agents load it before touching security-sensitive code. Full
-method and template →
+**A threat model with no "out of scope".** When a component handles untrusted
+input, secrets, or cross-trust-boundary traffic, commit a threat model file and
+point `CLAUDE.md` / `AGENTS.md` at it by path. Unprompted, that file lists only
+threats and mitigations. Give it these sections: **Assets**, **Trust
+boundaries**, **Adversaries** (who, with what assumed capability),
+**Mitigations**, and **Out of scope / accepted risks**, which names the threats
+you will _not_ defend against and why. That section
+stops the next agent from "fixing" a non-goal and records the decision. Revisit
+the file when a boundary changes, in the same change. Method and template →
 [`references/threat-model.md`](references/threat-model.md).
 
-## Controls — match the boundary to its control
+## Other rules (not yet measured)
 
-| Boundary / risk           | Control                                   | Reach for it when                                        |
-| ------------------------- | ----------------------------------------- | -------------------------------------------------------- |
-| Caller identity unknown   | Authentication (service identity, tokens) | Any request crossing a service or trust boundary         |
-| Caller may exceed rights  | Authorization, least privilege            | The caller could reach data/actions beyond its scope     |
-| Untrusted network in path | Transport encryption (TLS / mTLS)         | Anything leaving the process, especially service↔service |
-| Input from outside        | Validate & canonicalize at the edge       | Parsing, deserializing, or trusting any external bytes   |
-| Credentials in the system | Secrets handling (inject at runtime)      | Any key, token, or password the code needs               |
-| Endpoint abuse / replay   | Rate limits, idempotency keys, timeouts   | Public or expensive endpoints; non-idempotent writes     |
-| Code you did not write    | Supply-chain trust (pin + scan deps)      | Every third-party dependency                             |
-
-For the reasoning behind these — boundary enumeration, hostile-network
-assumptions, identity, and supply chain — read
-[`references/distributed-systems.md`](references/distributed-systems.md).
-
-## Security tooling — match the scanner to the stack
-
-Pick the categories that fit the repo and wire each where it catches problems
-earliest:
-
-| Category         | Catches                                                            | Integration point                               |
-| ---------------- | ------------------------------------------------------------------ | ----------------------------------------------- |
-| Secret scanning  | Committed credentials / keys                                       | pre-commit (block) + CI                         |
-| Dependency / SCA | Known CVEs in dependencies                                         | CI gate + scheduled (new CVEs land on old code) |
-| SAST             | Vulnerable code patterns (injection, SSRF, unsafe deserialization) | CI                                              |
-| Container / IaC  | Misconfig in Dockerfile / Terraform / k8s                          | CI — only when those artifacts exist            |
-
-Secret-scan-in-pre-commit and SCA-in-CI are non-negotiable hygiene, not optional
-polish — the stance `testing-practices` takes on lint-in-CI. Container/IaC
-scanning is conditional: run it only when the repo actually has those artifacts.
-
-### Universal tools (not language-specific)
-
-- **Secret scanning:** gitleaks (default), trufflehog, or detect-secrets —
-  language-agnostic; scan history and every commit.
-- **Container / IaC:** Trivy (images, IaC, dependencies, and secrets in one),
-  Checkov (IaC policy), hadolint (Dockerfile), kube-linter (Kubernetes).
-
-Multi-purpose scanners (Trivy, osv-scanner) span several categories — prefer one
-that covers the need over stacking redundant tools.
+- **One scanner per need.** Trivy and osv-scanner each span several categories.
+  Prefer one tool that covers the need over stacking overlapping ones.
+- **Container / IaC scanning is conditional.** Add it only when the repo has a
+  Dockerfile, Terraform, or Kubernetes manifests.
+- **Name the boundary before the control.** For each place data crosses a trust
+  boundary, ask what crosses it and who controls the other side. No single
+  control is load-bearing, and every identity gets the narrowest access that
+  works. The boundary → control table is in
+  [`references/distributed-systems.md`](references/distributed-systems.md).
 
 ## Boundaries with sibling skills
 
@@ -81,6 +45,8 @@ that covers the need over stacking redundant tools.
 
 ## References
 
+- Scanner categories, where each runs, and language-agnostic tools:
+  [`references/scanners.md`](references/scanners.md).
 - Per-language SCA + SAST tools:
   [`references/typescript.md`](references/typescript.md),
   [`references/python.md`](references/python.md),

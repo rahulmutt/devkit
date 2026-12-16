@@ -17,6 +17,18 @@ to authenticate, authorize, and validate:
 For every boundary ask: _what crosses it, who controls the other side, and what
 happens if they are hostile?_
 
+## Match the boundary to its control
+
+| Boundary / risk           | Control                                   | Reach for it when                                        |
+| ------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| Caller identity unknown   | Authentication (service identity, tokens) | Any request crossing a service or trust boundary         |
+| Caller may exceed rights  | Authorization, least privilege            | The caller could reach data/actions beyond its scope     |
+| Untrusted network in path | Transport encryption (TLS / mTLS)         | Anything leaving the process, especially service↔service |
+| Input from outside        | Validate & canonicalize at the edge       | Parsing, deserializing, or trusting any external bytes   |
+| Credentials in the system | Secrets handling (inject at runtime)      | Any key, token, or password the code needs               |
+| Endpoint abuse / replay   | Rate limits, idempotency keys, timeouts   | Public or expensive endpoints; non-idempotent writes     |
+| Code you did not write    | Supply-chain trust (pin + scan deps)      | Every third-party dependency                             |
+
 ## Assume a hostile, partially-failed network
 
 Every call can be intercepted, replayed, dropped, delayed, or reordered.

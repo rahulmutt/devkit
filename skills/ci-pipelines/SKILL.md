@@ -32,7 +32,9 @@ updater just goes stale. Never pin without the automation that bumps it.
 
 ### Fast feedback
 
-Cheapest checks first; caches keyed on lockfile and toolchain hashes; superseded
+Decide what runs before how it runs: apply the PR time budget and move slow
+suites to the nightly tier first (`testing-practices`), then parallelise what is
+left. Cheapest checks first; caches keyed on lockfile and toolchain hashes; superseded
 runs on the same branch cancelled. Counter-pull: a cache not keyed on its inputs
 causes stale-cache bugs, which are worse than slowness.
 

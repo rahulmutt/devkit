@@ -2,10 +2,9 @@ import type { Finding, SkillRecord } from "./types.ts";
 import type { Harness } from "../types.ts";
 
 const REGISTRY = "<registry>";
-const REFERENCE_STEM: Record<string, string> = { claude: "claude-code-tools" };
 
 export function stemFor(harness: string): string {
-  return REFERENCE_STEM[harness] ?? `${harness}-tools`;
+  return `${harness}-tools`;
 }
 
 export function checkRegistry(

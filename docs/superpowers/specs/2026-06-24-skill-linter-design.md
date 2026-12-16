@@ -1,6 +1,6 @@
 # Skill Linter — Design
 
-**Date:** 2026-06-24 **Status:** Approved (pending implementation plan)
+**Date:** 2026-06-24 **Status:** Implemented
 
 ## Problem
 
@@ -161,6 +161,9 @@ claude   → claude-code-tools
 
 (Normalizing `claude-code-tools.md` → `claude-tools.md` to remove the special
 case is a possible follow-up, out of scope here.)
+
+_Update 2026-12-16: done — the file is now `claude-tools.md` and `stemFor` has no
+special case._
 
 ## Report format
 

@@ -180,3 +180,15 @@ Results go to
 - Every behaviour case: the with-skill arm passes every kept grader ≥2/3 and
   beats the without arm on them.
 - All trigger cases fire correctly, the new ones included.
+
+## Update 2026-12-16: the override is not ignored with merge commits
+
+This spec says the commit override "does not work with plain merge commits". It
+does something worse than nothing: release-please attaches the PR to every
+commit in it (`src/github.ts`, `mergePullRequest || associatedPullRequests[0]`)
+and `preprocessCommitMessage` (`src/commit.ts`) then replaces each commit's
+message with the override text. Cutting 0.3.0 showed it: PR #5's description
+mentioned the token in prose and all 11 of its changelog entries disappeared
+until the phrase was reworded. The advice (use a corrective commit) stands; the
+skill, its reference and the `merge-aware-fix` grader now give the real reason.
+

@@ -63,9 +63,18 @@ END_COMMIT_OVERRIDE
 
 release-please uses this the next time it runs.
 
-> **Plain merge commits ignore the override.** release-please can't tell which
-> commit the override applies to. Add a new commit with the correct type
-> instead, e.g. `git commit --allow-empty -m "feat: add --json output flag"`.
+> **Don't use the override with plain merge commits.** release-please applies a
+> PR body's override to every commit associated with that PR, the merge commit
+> included. Each one takes the override text as its message, so the PR's other
+> changelog entries vanish and the corrected entry repeats once per commit. Add
+> a new commit with the correct type instead, e.g.
+> `git commit --allow-empty -m "feat: add --json output flag"`.
+>
+> The match is literal: `BEGIN_COMMIT_OVERRIDE` anywhere in a merged PR's body
+> starts an override, even in prose, and it runs to the end of the body when
+> there is no `END_COMMIT_OVERRIDE`. Don't write the token in a PR description
+> unless you mean it; if entries from one PR are missing from the notes, check
+> its body for it.
 >
 > If the original commit was a visible type (a `fix:` that should have been
 > `feat:`), the new commit adds a second entry and the old line stays in the

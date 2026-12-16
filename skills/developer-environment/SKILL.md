@@ -57,16 +57,19 @@ A bump is a change like any other — it lands only when the project's full chec
 passes.
 
 1. **See what's behind:** `mise outdated`, then `mise upgrade --bump` to rewrite
-   the pins in `mise.toml` (it keeps exact pins exact;
-   `mise upgrade
-<tool>@latest --bump` would write a floating `latest` —
-   don't).
-2. **Find every other pin of the same tools.** Versions also hide in CI
+   the pins in `mise.toml`. It keeps exact pins exact. Don't pass `@latest` to
+   it: that writes a floating `latest` into the file.
+2. **Let a release age before you take it.** Prefer a version that has been
+   out at least 14 days, unless the bump fixes a vulnerability: a broken or
+   compromised release is usually caught and pulled inside that window. Check
+   the publish date before pinning; in Renovate this is
+   `"minimumReleaseAge": "14 days"`.
+3. **Find every other pin of the same tools.** Versions also hide in CI
    (`uses: owner/action@vN`, `setup-*` inputs), `.devcontainer/`, Dockerfiles,
    `package.json` `engines`, and `.tool-versions`. Update them together or the
    environments diverge.
-3. **Run the full gate** (the repo's CI/release task), not just `--version`.
-4. **On failure, check the old pin first** (`mise x <tool>@<old> -- <cmd>`). A
+4. **Run the full gate** (the repo's CI/release task), not just `--version`.
+5. **On failure, check the old pin first** (`mise x <tool>@<old> -- <cmd>`). A
    failure that reproduces on the old version predates the bump — fix it
    separately and say so; don't blame or revert the bump for it.
 
@@ -103,33 +106,15 @@ control (SCA), not this skill's job.
 
 Tool installation is one half of the environment; how the project _builds and
 tests_ is the other. **Default to each language's native build tooling** —
-`cargo`, `go build`, `npm`/`pnpm`, `deno task`, Gradle. A meta-build system is a
+`cargo`, `go build`, `npm`/`pnpm`, `bun run`, Gradle. A meta-build system is a
 deliberate, high-cost choice; don't adopt one without a trigger.
 
-### When to reach for Bazel
+### Bazel
 
-Adopt Bazel only when one or more of these hold:
-
-1. **Polyglot monorepo** — multiple languages built and tested together, where
-   native per-language tools don't compose across the boundaries.
-2. **Build scale / incrementality** — the codebase is large enough that a
-   fine-grained build graph materially cuts CI and local rebuild times.
-3. **Remote cache / execution** — you need shared remote caching and/or remote
-   execution across a team or CI fleet.
-4. **Hermeticity & reproducibility** — strictly sandboxed, fully reproducible
-   builds are a hard requirement (the build-time echo of pinning).
-
-A single weak trigger rarely justifies the ongoing cost — `BUILD`-file upkeep
-and ruleset maintenance are permanent. Weigh it before committing.
-
-Install Bazel the same mise-first way as any tool: pin `bazelisk` (the
-version-managing launcher) and let `.bazelversion` pin Bazel itself.
-
-```bash
-mise use --pin bazelisk@<version>   # then: echo "<bazel-version>" > .bazelversion
-```
-
-When a trigger holds and you're migrating, follow the phased path in
+Bazel is the usual meta-build candidate. Adopt it only when a trigger holds — a
+polyglot monorepo, build scale, remote cache or execution, or a hard hermeticity
+requirement — and install it the mise-first way (pin `bazelisk`; `.bazelversion`
+pins Bazel). Triggers in full and the phased path:
 [`references/bazel-migration.md`](references/bazel-migration.md).
 
 ## Templates

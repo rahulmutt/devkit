@@ -12,9 +12,6 @@ audiences at once.
 
 ## Principles — each with its counter-pull
 
-Each principle names the failure it prevents _and_ the over-application it
-guards against, so neither humans nor agents apply it mechanically.
-
 ### Abstract real duplication, not speculative duplication
 
 DRY when the same _decision_ repeats; tolerate incidental similarity. Prefer the
@@ -26,12 +23,16 @@ the duplication it removed.
 
 Collapse a variable or helper used once that adds no clarifying value; extract
 when it is reused or when the name documents intent. The test is _does the name
-earn its keep_, not line count.
+earn its keep_, not line count. Counter-pull: don't inline a long or subtle
+expression just because it is used once — a name that states intent beats a
+clever one-liner.
 
 ### One purpose per unit
 
 A module, function, or file should have a single reason to change. Growing size
-is the smell that surfaces a violation, not the violation itself.
+is the smell that surfaces a violation, not the violation itself. Counter-pull:
+"one reason to change" is about cohesion, not smallness — don't split things
+that always change together.
 
 ### Prefer small, modular units
 
@@ -50,7 +51,9 @@ impose heavy tactical DDD patterns on a thin or CRUD domain.
 ### Explicit boundaries and dependency direction
 
 Sub-components talk through narrow, well-defined interfaces; dependencies point
-inward toward the domain. See
+inward toward the domain. Counter-pull: an interface with one implementation
+and no test seam is ceremony — add the port when a second adapter or a test
+needs it. See
 [`references/hexagonal-architecture.md`](references/hexagonal-architecture.md).
 
 ### Optimize for the next reader (human or agent)
@@ -109,9 +112,6 @@ supported language.
 
 ## References
 
-- [`references/hexagonal-architecture.md`](references/hexagonal-architecture.md)
-  — ports & adapters, the dependency rule, and when it earns its cost vs.
-  over-engineering.
 - Per-language canonical style guide, formatter, linter, and idioms:
   [`references/typescript.md`](references/typescript.md),
   [`references/python.md`](references/python.md),

@@ -1,6 +1,6 @@
 ---
 name: navigable-codebases
-description: Use when writing or updating a README, AGENTS.md, CLAUDE.md, GEMINI.md, ARCHITECTURE.md, or onboarding docs; when setting up a new repository; when adding or naming task-runner commands (mise tasks, Makefile, justfile, npm scripts); or when getting-started steps are missing, stale, or slow for newcomers.
+description: Use when writing or updating a README, AGENTS.md, CLAUDE.md, GEMINI.md, ARCHITECTURE.md, CONTRIBUTING.md, .cursor/rules, copilot-instructions.md, or onboarding docs; when documenting the architecture or where code lives; when setting up a new repository; when adding or naming task-runner commands (mise tasks, Makefile, justfile, npm scripts); or when getting-started steps are missing, stale, or slow for newcomers.
 ---
 
 # Navigable Codebases
@@ -20,9 +20,6 @@ agents at once. This is an _authoring_ discipline — leave the repo navigable �
 not a recipe for reading someone else's.
 
 ## Principles — each with its counter-pull
-
-Each principle names the failure it prevents _and_ the over-application it
-guards against, so neither humans nor agents apply it mechanically.
 
 ### One obvious front door
 
@@ -75,11 +72,3 @@ the source. This is what separates this skill from "just write docs."
   documents and maps them; it doesn't decide where they fall).
 
 `navigable-codebases` is the navigation and discoverability layer _over_ those.
-
-## References
-
-- [`references/agent-instruction-files.md`](references/agent-instruction-files.md)
-  — what belongs in `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` and the rest of the
-  landscape, and how to keep one canonical source instead of N drifting copies.
-- [`references/codebase-map.md`](references/codebase-map.md) — what a map should
-  and shouldn't contain, a lean skeleton, and the rule for keeping it true.

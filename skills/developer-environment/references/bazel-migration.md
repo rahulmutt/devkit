@@ -1,8 +1,24 @@
 # Migrating to Bazel — a phased pointer
 
-Reach for Bazel only when a trigger in `SKILL.md` holds. This is the migration
-path; depth lives in the upstream docs each phase links. Migrate incrementally —
+Reach for Bazel only when a trigger below holds. After the triggers comes the
+migration path; depth lives in the upstream docs each phase links. Migrate incrementally —
 keep the existing native build green until Bazel reaches parity.
+
+## When Bazel earns its cost
+
+Adopt Bazel only when one or more of these hold:
+
+1. **Polyglot monorepo** — multiple languages built and tested together, where
+   native per-language tools don't compose across the boundaries.
+2. **Build scale / incrementality** — the codebase is large enough that a
+   fine-grained build graph materially cuts CI and local rebuild times.
+3. **Remote cache / execution** — you need shared remote caching and/or remote
+   execution across a team or CI fleet.
+4. **Hermeticity & reproducibility** — strictly sandboxed, fully reproducible
+   builds are a hard requirement (the build-time echo of pinning).
+
+A single weak trigger rarely justifies the ongoing cost — `BUILD`-file upkeep
+and ruleset maintenance are permanent. Weigh it before committing.
 
 ## Phase 0 — Install (mise-first)
 

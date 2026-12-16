@@ -1,6 +1,6 @@
 ---
 name: security-practices
-description: Use when code touches a trust boundary — HTTP endpoints, webhooks, file uploads, auth, sessions, permissions, SQL or shell built from input, deserialization, service-to-service calls — when handling secrets, API keys, or .env files, on a CVE or vulnerability alert, when writing a threat model, or when choosing secret, SCA, SAST, or container scanners.
+description: Use when code touches a trust boundary — HTTP endpoints, webhooks, file uploads, auth (sessions, JWT, OAuth, password hashing), permissions, CORS, SQL or shell built from input, fetching user-supplied URLs, deserialization, service-to-service calls, LLM tool use on untrusted text — when handling secrets, API keys, .env files, or personal data in logs; on a CVE or vulnerability alert; when writing a threat model, Dockerfile, or Terraform; or when choosing secret, SCA, SAST, or container scanners.
 ---
 
 # Security Practices
@@ -81,10 +81,6 @@ that covers the need over stacking redundant tools.
 
 ## References
 
-- [`references/distributed-systems.md`](references/distributed-systems.md) — the
-  full trust-boundary design lens.
-- [`references/threat-model.md`](references/threat-model.md) — how to write and
-  commit a threat model (lightweight method + STRIDE deepening).
 - Per-language SCA + SAST tools:
   [`references/typescript.md`](references/typescript.md),
   [`references/python.md`](references/python.md),

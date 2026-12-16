@@ -1,6 +1,6 @@
 ---
 name: testing-practices
-description: Use when writing, adding, or reviewing tests; choosing between unit, integration, snapshot/golden, property, fuzz, mutation, e2e/UI, or formal methods; when a test is flaky or the suite or CI is slow; or when deciding what runs in pre-commit, PR CI, or nightly.
+description: Use when writing, adding, or reviewing tests; adding a regression test for a bug fix; mocking or stubbing; chasing coverage; when integration tests need a database or service (docker-compose, testcontainers); choosing between unit, integration, snapshot/golden, property, fuzz, mutation, e2e/UI, or formal methods; when a test is flaky or the suite or CI is slow; or when deciding what runs in pre-commit, PR CI, or nightly.
 ---
 
 # Testing Practices
@@ -160,8 +160,6 @@ devenv.nix-fallback rule already covers.
   [`references/rust.md`](references/rust.md),
   [`references/go.md`](references/go.md),
   [`references/haskell.md`](references/haskell.md).
-- [`references/suite-velocity.md`](references/suite-velocity.md) — speed tiers,
-  value-per-time budgeting, flakiness, sharding and test selection.
 - [`references/formal-methods.md`](references/formal-methods.md) — when formal
   methods, simulation, and fault injection (DST, Jepsen, chaos engineering) earn
   their cost and which tool fits which problem.

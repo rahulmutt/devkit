@@ -7,7 +7,7 @@ export const config: MarketplaceConfig = {
   },
   plugin: {
     name: "devkit",
-    version: "0.3.1", // x-release-please-version
+    version: "0.4.0", // x-release-please-version
     description:
       "Engineering-discipline skills for AI coding agents: pinned dev environments, test strategy, clean code, security, and navigable repos",
     homepage: "https://github.com/rahulmutt/devkit",

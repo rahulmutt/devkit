@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.0](https://github.com/rahulmutt/devkit/compare/v0.3.1...v0.4.0) (2026-12-17)
+
+
+### Features
+
+* **skills:** rewrite five skills around what measurably changes behaviour ([7901ab5](https://github.com/rahulmutt/devkit/commit/7901ab595cfa7b45b392b900e9e352a95ee796a1))
+
+
+### Bug Fixes
+
+* **skills:** refresh stale guidance, sharpen triggers, and trim duplicated sections ([8a8422a](https://github.com/rahulmutt/devkit/commit/8a8422a34c8d7d599fa1a36a933442e568baf92f))
+
+
+### Documentation
+
+* **reviews:** record the 2026-12-16 trigger and behaviour eval results ([f0540f4](https://github.com/rahulmutt/devkit/commit/f0540f47ea3fd9db35f72e170517200d5b3a3a1e))
+
 ## [0.3.1](https://github.com/rahulmutt/devkit/compare/v0.3.0...v0.3.1) (2026-12-16)
 
 

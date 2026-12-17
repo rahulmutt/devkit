@@ -110,10 +110,16 @@ export const version = "0.3.0"; // x-release-please-version
 
 ## When to use something else
 
-Follow what the repo already uses:
+Follow what the repo already uses, including its commit style. A repo with no
+release tooling and its own subject convention (a ticket id prefix, say) keeps
+that convention; don't introduce Conventional Commits unasked.
 
-- **semantic-release:** publishes on every merge, with no release PR. The same
-  commit grammar applies.
-- **changesets:** common in JS monorepos. Each PR adds a `.changeset/*.md` file
-  that names the bump per package. Write the changeset; don't hand-edit
-  versions.
+- **semantic-release:** publishes on every merge to the release branch, with no
+  release PR to review. The same commit grammar applies. There is no override
+  and no `Release-As`: a mistyped commit is corrected by a new commit with the
+  right type, and a version is never forced by hand.
+- **changesets:** common in JS monorepos. The input is not the commit message
+  but a `.changeset/*.md` file per PR, naming the bump per package. Write the
+  changeset (`changeset add`); fix a wrong bump by editing or adding a changeset
+  before the "Version Packages" PR merges. Don't hand-edit versions or that
+  PR's changelog.

@@ -88,8 +88,8 @@ mise run release    # full gate: fmt-check, lint, typecheck, generated-files in 
 **GitHub Actions CI**, so a change can't merge with stale generated files or a
 failing check. Individual steps are also available: `mise run fmt`, `fmt-check`,
 `lint`, `lint-workflows`, `lint-commits`, `typecheck`, `check`,
-`validate-manifests`, `lint-skills`, `test`, `eval-triggers`, `eval-behavior`,
-`deps`. The JS dev dependencies (Prettier, oxlint, TypeScript and so on) live in
+`validate-manifests`, `lint-skills`, `test`, `eval-triggers`, `eval-smoke`,
+`eval-behavior`, `deps`. The JS dev dependencies (Prettier, oxlint, TypeScript and so on) live in
 `scripts/package.json` with `scripts/bun.lock`; `deps` installs them before each
 task that needs them.
 
@@ -105,8 +105,12 @@ of the skill's rules.
 **Check triggering:** `evals/` holds one case per realistic prompt asserting
 which skill fires (plus negatives that must fire none). Add a case for each new
 skill or trigger, then `mise run eval-triggers` (uses API credit; not part of
-the release gate). Behaviour cases (tag `behavior`) compare the agent with and
-without devkit: `mise run eval-behavior`.
+the release gate). `mise run eval-smoke` runs the twelve cases tagged `smoke`
+and is the one to use after a routine description edit. Cases tagged `precision`
+assert that a neighbouring skill stays quiet. Behaviour cases (tag `behavior`)
+compare the agent with and without devkit: `mise run eval-behavior`. Those
+tagged `reference` also let the agent read files, so they show whether a
+skill's `references/` are opened.
 
 ### Repo layout
 

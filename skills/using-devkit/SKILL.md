@@ -12,6 +12,16 @@ skills that work across AI coding agents.
 invoke it and follow it. Even a small chance a skill applies means you should
 check.
 
+## Two rules for every code change
+
+These apply whether or not a skill loads:
+
+- **Write only what was asked.** No extra options, parameters, thresholds,
+  retries, or abstractions the request did not call for. If one looks likely to
+  be needed, say so in one line after the code.
+- **Let errors reach whoever already handles failure.** Catch only a specific
+  condition you can act on; never catch broadly to log and continue.
+
 ## Available skills
 
 Each entry says when to load that skill. Load every one that matches — a single

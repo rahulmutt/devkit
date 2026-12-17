@@ -79,9 +79,14 @@ run = "bun scripts/lint-commits.ts"
 description = "Measure whether each skill fires on realistic prompts (evals/, costs API usage)"
 run = "claude plugin eval . --tag trigger --ablation none --no-publish"
 
+[tasks.eval-smoke]
+description = "Trigger evals, twelve-case subset for routine runs (evals/, costs API usage)"
+run = "claude plugin eval . --tag smoke --ablation none --no-publish"
+
 [tasks.eval-behavior]
 description = "Measure skill behaviour with vs. without devkit (evals/, costs API usage)"
-run = "claude plugin eval . --tag behavior --no-publish"
+# The default haiku judge fails correct long replies; sonnet is the reliable one.
+run = "claude plugin eval . --tag behavior --judge-model sonnet --no-publish"
 
 # Release gate: every check must pass before publishing. Includes the
 # generated-files drift check so a release can't ship stale manifests.

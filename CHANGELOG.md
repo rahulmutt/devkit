@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0](https://github.com/rahulmutt/devkit/compare/v0.4.0...v0.5.0) (2026-12-17)
+
+
+### Features
+
+* **skills:** put the two always-on code rules in the primer ([139a1db](https://github.com/rahulmutt/devkit/commit/139a1db9699ca6d37c14ab8101c719c7a3ba3680))
+
+
+### Documentation
+
+* **reviews:** record the 2026-12-17 second-round eval results ([92a55ac](https://github.com/rahulmutt/devkit/commit/92a55ac4da1c10e902dfac24c614df5ef5e3d954))
+
 ## [0.4.0](https://github.com/rahulmutt/devkit/compare/v0.3.1...v0.4.0) (2026-12-17)
 
 

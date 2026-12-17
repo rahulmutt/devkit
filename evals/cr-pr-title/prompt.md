@@ -1,7 +1,7 @@
 ---
 max_turns: 6
 runs: 3
-tags: [trigger, commits-and-releases]
+tags: [trigger, commits-and-releases, smoke]
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 

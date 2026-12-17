@@ -1,7 +1,7 @@
 ---
 max_turns: 6
 runs: 3
-tags: [trigger, developer-environment]
+tags: [trigger, developer-environment, smoke]
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 

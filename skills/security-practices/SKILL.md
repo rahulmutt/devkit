@@ -5,25 +5,34 @@ description: Use when code touches a trust boundary — HTTP endpoints, webhooks
 
 # Security Practices
 
-Measured against a no-skill baseline, an agent already verifies webhook
-signatures, bounds and sniffs uploads, wires secret, dependency and container
-scanners into pre-commit, CI and a schedule, and writes a threat model for a new
-service. This skill is for what it still gets wrong.
+You already verify webhook signatures, bound and sniff uploads, block
+server-side request forgery, keep credentials and personal data out of logs,
+pin JWT algorithms, enforce an LLM tool's authorisation in code, and wire
+scanners into pre-commit, CI and a schedule. This skill is for what you still
+get wrong.
 
-## What you would get wrong without this
+## Record what you will not defend against
 
-**A threat model with no "out of scope".** When a component handles untrusted
-input, secrets, or cross-trust-boundary traffic, commit a threat model file and
-point `CLAUDE.md` / `AGENTS.md` at it by path. Unprompted, that file lists only
-threats and mitigations. Give it these sections: **Assets**, **Trust
-boundaries**, **Adversaries** (who, with what assumed capability),
-**Mitigations**, and **Out of scope / accepted risks**, which names the threats
-you will _not_ defend against and why. That section
-stops the next agent from "fixing" a non-goal and records the decision. Revisit
-the file when a boundary changes, in the same change. Method and template →
+Unprompted, you write threats and mitigations and leave out the non-goals, for
+a new service and for a new endpoint alike.
+
+- **A new component** that handles untrusted input, secrets, or
+  cross-trust-boundary traffic gets a committed threat model file, with
+  `CLAUDE.md` / `AGENTS.md` pointing at it by path. Give it these sections:
+  **Assets**, **Trust boundaries**, **Adversaries** (who, with what assumed
+  capability), **Mitigations**, and **Out of scope / accepted risks**, which
+  names the threats you will _not_ defend against and why.
+- **A change that adds or alters a boundary** (a new endpoint, webhook, partner
+  integration, outbound fetch, or tool handed to an LLM) updates that file in
+  the same change, and adds the accepted risks for the new boundary, not only
+  its mitigations. For a partner webhook: what you trust the partner for once
+  its signature verifies.
+
+The out-of-scope section stops the next agent from "fixing" a non-goal and
+records the decision. Method and template →
 [`references/threat-model.md`](references/threat-model.md).
 
-## Other rules (not yet measured)
+## Other rules
 
 - **One scanner per need.** Trivy and osv-scanner each span several categories.
   Prefer one tool that covers the need over stacking overlapping ones.

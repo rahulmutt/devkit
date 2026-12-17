@@ -5,9 +5,9 @@ description: Use when writing new code — adding a function, endpoint, module, 
 
 # Writing Clean Code
 
-Measured against a no-skill baseline, an agent already gets most clean-code
-judgement calls right (see "Already default" below). What it gets wrong is
-adding too much to ordinary new code.
+You already get most clean-code judgement calls right: when to leave
+duplication alone, how to split a file, what is safe to delete. What you get
+wrong is adding too much to ordinary new code.
 
 ## Write only what was asked
 
@@ -15,7 +15,7 @@ When adding a function, endpoint, or job, the diff is the requested behaviour at
 its simplest and nothing else. Do not add any of these unless the request or the
 existing code calls for it:
 
-- Tuning constants and thresholds (`MAX_FAILURE_RATIO`, batch sizes, limits).
+- Tuning constants and thresholds (failure ratios, batch sizes, limits).
 - Extra parameters: injectable clients or sessions, `dry_run`, filters,
   callbacks, optional request fields.
 - Retries, backoff, concurrency, or partial-failure tolerance.
@@ -52,23 +52,15 @@ middleware, the caller — and let errors reach it. In new code:
   hand-police what they enforce. Idioms they don't enforce are in the
   per-language references below.
 
-## Already default — don't belabour
+## Refactoring, splitting, deleting, layering
 
-The baseline passed every one of these without the skill, so they are not
-repeated here; the reasoning and counter-pulls are in
-[`references/principles.md`](references/principles.md):
-
-- Leave two look-alike blocks separate when they encode different decisions
-  (rule of three).
-- Split a large file by reason-to-change, keeping things that change together
-  in one file.
-- Check dynamic dispatch, public exports, and flags before deleting "unused"
-  code; delete what is provably dead and flag the rest.
-- Don't impose hexagonal or tactical DDD layering on a thin CRUD service; add a
-  port when a second adapter or a test seam needs it. When layering is
-  warranted, see
-  [`references/hexagonal-architecture.md`](references/hexagonal-architecture.md).
-- Comments give the reason, not a restatement of the code.
+Your defaults here are sound: leave look-alike blocks separate when they encode
+different decisions, split by reason-to-change, check dynamic dispatch and
+public exports before deleting, and don't layer a thin CRUD service. Read
+[`references/principles.md`](references/principles.md) only when a call is
+close, and
+[`references/hexagonal-architecture.md`](references/hexagonal-architecture.md)
+when layering is warranted.
 
 ## Boundaries with sibling skills
 

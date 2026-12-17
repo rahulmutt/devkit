@@ -1,7 +1,7 @@
 ---
 max_turns: 6
 runs: 3
-tags: [trigger, security-practices]
+tags: [trigger, security-practices, smoke]
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 

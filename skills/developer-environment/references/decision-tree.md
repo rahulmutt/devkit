@@ -55,3 +55,30 @@ rg --version               # ripgrep 14.1.1
 devenv shell
 pg_config --version        # confirm it resolves
 ```
+
+## Upgrading a pinned tool
+
+The baseline steps, in order. SKILL.md carries the two that are easy to miss
+(release age, checking the old pin).
+
+1. `mise outdated`, then `mise upgrade --bump` (never `@latest`).
+2. Pick a release at least 14 days old unless the bump fixes a vulnerability.
+3. Update every other pin of the same tool in the same change: CI (`setup-*`
+   inputs, `uses: owner/action@...`), `Dockerfile` base images,
+   `.devcontainer/`, `package.json` `engines`, `.nvmrc`, `.tool-versions`.
+   Better, make them read `mise.toml`.
+4. Run the repo's full gate (its CI or release task), not only `--version`.
+5. On failure, run the failing command on the old pin:
+   `mise x <tool>@<old> -- <cmd>`.
+
+## Application dependencies
+
+- Prefer the standard library or one small, well-maintained package over several
+  overlapping ones; weigh the transitive tree before adding.
+- Pin exact versions, or the tightest range the lockfile fully resolves.
+- Keep them current with an automated updater gated by CI, in small steps.
+
+## Build tooling
+
+Default to each language's native build tool (`cargo`, `go build`, `pnpm`,
+Gradle). A meta-build system needs a trigger: see `bazel-migration.md`.

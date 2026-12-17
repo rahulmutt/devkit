@@ -6,8 +6,10 @@ description: Use when creating or editing CI workflows (.github/workflows, .gitl
 # CI Pipelines
 
 A pipeline is pinned, fast, gated by one required check, and exercises its
-scheduled jobs on every change. Syntax per platform:
-[`references/github-actions.md`](references/github-actions.md).
+scheduled jobs on every change. Syntax for GitHub Actions:
+[`references/github-actions.md`](references/github-actions.md). On GitLab CI,
+Buildkite, or another platform the principles are the same; translate the
+syntax.
 
 ## Principles — each with its counter-pull
 
@@ -16,7 +18,8 @@ scheduled jobs on every change. Syntax per platform:
 Toolchain through mise (`developer-environment`); runner images by explicit
 version (`ubuntu-24.04`, not `ubuntu-latest`). Every `uses:` line is
 `@<40-char commit SHA> # vX.Y.Z`, never a tag, not even "until the updater pins
-it". Current pins:
+it". Pins as of 2026-12 (re-resolve with `git ls-remote` if a newer release is
+out):
 
 - `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`
 - `jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1` (caches
@@ -29,7 +32,9 @@ updater just goes stale. Never pin without the automation that bumps it.
 
 ### Fast feedback
 
-Cheapest checks first; caches keyed on lockfile and toolchain hashes; superseded
+Decide what runs before how it runs: apply the PR time budget and move slow
+suites to the nightly tier first (`testing-practices`), then parallelise what is
+left. Cheapest checks first; caches keyed on lockfile and toolchain hashes; superseded
 runs on the same branch cancelled. Counter-pull: a cache not keyed on its inputs
 causes stale-cache bugs, which are worse than slowness.
 

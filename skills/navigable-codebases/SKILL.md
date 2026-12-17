@@ -1,85 +1,67 @@
 ---
 name: navigable-codebases
-description: Use when writing or updating a README, AGENTS.md, CLAUDE.md, GEMINI.md, ARCHITECTURE.md, or onboarding docs; when setting up a new repository; when adding or naming task-runner commands (mise tasks, Makefile, justfile, npm scripts); or when getting-started steps are missing, stale, or slow for newcomers.
+description: Use when writing or updating a README, AGENTS.md, CLAUDE.md, GEMINI.md, ARCHITECTURE.md, CONTRIBUTING.md, .cursor/rules, copilot-instructions.md, or onboarding docs; when documenting the architecture or where code lives; when setting up a new repository; when adding or naming task-runner commands (mise tasks, Makefile, justfile, npm scripts); or when getting-started steps are missing, stale, or slow for newcomers.
 ---
 
 # Navigable Codebases
 
-A repo is navigable when the next contributor — a human, or an agent with a
-bounded context window — can answer four questions **without reading the whole
-tree**:
+You will already write a front door, a task per workflow and a map that explains
+the boundaries. What goes wrong unprompted is that the document is too long and
+copies things that have a source elsewhere. These rules change the result.
 
-1. Where do I start?
-2. How do I run things?
-3. Where does code live?
-4. Does first-run actually work?
+## 1. Point at the source; never copy it
 
-While authoring, shape that discoverability surface and keep it
-**single-sourced** so it can't drift. Legibility and locality serve humans and
-agents at once. This is an _authoring_ discipline — leave the repo navigable —
-not a recipe for reading someone else's.
+- **Commands.** Docs name the task (`mise run dev`, `just check`, `make proto`)
+  and never spell the command behind it, not as a step, an alternative or an
+  explanation. Don't copy ports, credentials, connection strings or flags out of
+  the runner config either.
+- **Task lists.** No table of "task → what it does". Name the one or two tasks a
+  newcomer needs and point at the runner's own listing (`mise tasks`,
+  `just --list`, `make help`).
+- **Layout.** No directory tree, no per-directory or per-file inventory, no "to
+  change X, edit file Y" lookup table, in any document. The rename test: if a
+  line would have to change because a file was renamed or moved, delete it.
+- **Tech stack.** Don't summarise what the manifest already says.
 
-## Principles — each with its counter-pull
+## 2. Hold a length budget sized to the repo
 
-Each principle names the failure it prevents _and_ the over-application it
-guards against, so neither humans nor agents apply it mechanically.
+Count non-blank lines, code blocks included. Going over means you are restating
+something or inventing content.
 
-### One obvious front door
+- **Repo of a handful of files:** the README alone, about 15 lines: what it is,
+  the one command, the one gotcha. No "where things live", no invented
+  contribution rules, no walkthrough of flags.
+- **README getting-started:** under 25 lines: prerequisites the runner does not
+  install, the clone-to-running sequence as task names, how to tell it worked.
+  No troubleshooting for failures nobody has hit, and no environment steps the
+  task runner already guarantees.
+- **`ARCHITECTURE.md`:** under 50 lines; a small repo gets a README section
+  instead. It says how the main path flows and why each boundary or ordering
+  exists. Answer "where does my change go?" with the rule that decides (what
+  each module owns and must not depend on), not a file lookup. Skeleton in
+  [`references/codebase-map.md`](references/codebase-map.md).
+- **Agent-instruction file** (`AGENTS.md`, with `CLAUDE.md`, `GEMINI.md` and the
+  rest pointing at it): only conventions, gotchas, where not to edit and which
+  task to use. Test each line: would an agent get this wrong, or waste a
+  session, without it? A "where things live" section and a project overview
+  fail that test. Details in
+  [`references/agent-instruction-files.md`](references/agent-instruction-files.md).
 
-A README quickstart and the agent-instruction files (`AGENTS.md`, `CLAUDE.md`,
-`GEMINI.md`, …) are the single, predictable entry point for both audiences;
-maintain them as the repo evolves. Counter-pull: don't scatter onboarding across
-a wiki of docs, and don't write fifty lines of onboarding for a three-file repo
-— depth matches repo size. Agent-instruction files carry only what is
-non-obvious and non-derivable from the code, and point to tasks rather than
-restating them. See
-[`references/agent-instruction-files.md`](references/agent-instruction-files.md).
+## 3. Name what people repeat, and only that
 
-### Workflows as named tasks
+A workflow people repeat becomes one task in the runner the repo already has.
+Something run once or twice a year, or a trivial one-liner, stays a line of
+documentation: don't mint a task or script for it.
 
-Every workflow a contributor repeats — test, build, lint, run, regenerate — is
-one named command, defined once in the runner that `developer-environment`
-installs. This skill exposes and names the workflows; it never installs the
-runner. Counter-pull: don't wrap a trivial one-liner in indirection or mint a
-task for something run twice a year. Name what people actually repeat.
+## 4. Verify onboarding by running it
 
-### A codebase map that earns its keep
-
-A map (`ARCHITECTURE.md`, or a section of the README for a small repo) tells a
-newcomer where things live and _why_ the boundaries fall where they do — pairing
-with `writing-clean-code`'s module boundaries. Counter-pull: a map that restates
-the directory tree is noise. Map the non-obvious — boundaries, data flow, "why
-this is split" — and keep it short enough to stay true. See
-[`references/codebase-map.md`](references/codebase-map.md).
-
-### Onboarding you can actually run
-
-Clone-to-running is a short, explicit sequence you verify by _running it_, so
-first-run can't silently rot. Counter-pull: don't re-specify environment steps
-the task runner or `developer-environment` already guarantee — verify, don't
-duplicate.
-
-## The throughline: single source of truth
-
-What makes every principle survive a changing repo: the discoverability surface
-**references** executable tasks and the code itself; it never **duplicates**
-what will drift. The README points to task _names_ instead of re-spelling
-commands; the map describes boundaries instead of mirroring the file tree. When
-you catch yourself copying a command or a file list into prose, stop — link to
-the source. This is what separates this skill from "just write docs."
+Run the clone-to-running sequence from a fresh clone before you call it done. If
+you cannot run it, say in your reply that the steps are unverified and what to
+check. Revisit these documents when the workflow they describe changes.
 
 ## Boundaries with sibling skills
 
-- Tool / runner installation → **`developer-environment`**.
+- Tool / runner installation → **`developer-environment`** (this skill names
+  workflows; it never installs the runner).
 - Module boundaries and code structure → **`writing-clean-code`** (this skill
   documents and maps them; it doesn't decide where they fall).
-
-`navigable-codebases` is the navigation and discoverability layer _over_ those.
-
-## References
-
-- [`references/agent-instruction-files.md`](references/agent-instruction-files.md)
-  — what belongs in `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` and the rest of the
-  landscape, and how to keep one canonical source instead of N drifting copies.
-- [`references/codebase-map.md`](references/codebase-map.md) — what a map should
-  and shouldn't contain, a lean skeleton, and the rule for keeping it true.
